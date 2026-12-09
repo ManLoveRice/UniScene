@@ -1,0 +1,60 @@
+image_size: 512
+crn_loss_y: 4
+total_epochs: 200
+encoder: dinov3_vitl16
+encoder_target_layers:
+- 23
+encoder_feat_stride: 8
+encoder_feat_dim: 512
+use_aggregate_features: true
+evaluation_frep: 5
+vis_size: 384
+resize_mask: 256
+max_ratio: 0.005
+synthesizer:
+  ano_percent: 0.5
+  configs:
+    DeleteComponents:
+      smallest_top: 0.6
+    ReplaceComponents:
+      smallest_top: 0.6
+    ComponentCutPaste:
+      smallest_top: 0.6
+      add_percent: 0.5
+    EraseComponents:
+      smallest_top: 0.6
+      erase_percent: 0.5
+model:
+  CRN_num_res_blocks: 2
+  CRN_channel: 256
+  CRN_channel_mult:
+  - 1
+  - 2
+  - 4
+  CRN_attention_mult:
+  - 4
+  SRN_num_res_blocks: 2
+  SRN_channel: 256
+  SRN_channel_mult:
+  - 1
+  - 2
+  - 4
+  SRN_attention_mult: []
+mask_size: 256
+batch_size: 10
+seed: 42
+learning_rate: 5.0e-05
+final_learning_rate: 3.0e-05
+smd_loss_weight: 1.0
+weight_decay: 0.0001
+warmup_steps: 100
+num_workers: 4
+feature_dtype: float32
+compute_spro: false
+data_root: /path/to/datasets/mvtec_loco
+seg_root: /path/to/segmentation_maps/mvtec_loco
+weight: /path/to/pretrain/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
+feature_root: /path/to/feature_cache/logico_shared_scene
+run_root: /path/to/run_007
+text_weight: /path/to/pretrain/dinov3_vitl16_dinotxt_vision_head_and_text_encoder-a442d8f5.pth
+text_embedding_path: /path/to/feature_cache/logico_shared_scene/component_text_embeddings.pt

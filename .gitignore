@@ -1,0 +1,16 @@
+*.pth
+*.pt
+*.pkl
+*.npy
+*.npz
+datasets/
+!/dinov3/data/datasets/
+feature_cache/
+segmentation_maps/
+checkpoints/
+reports/
+logs/
+__pycache__/
+*.pyc
+.run.lock
+.DS_Store
